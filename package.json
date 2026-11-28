@@ -1,24 +1,46 @@
 {
-  "name": "third_hand_widget",
+  "name": "third-hand-widget",
+  "productName": "Third Hand Clock",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Windows masaüstü için şeffaf, her zaman üstte duran modern dijital saat widgetı",
+  "main": "src/main.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/code1239/third_hand_widget.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/code1239/third_hand_widget/issues"
-  },
-  "homepage": "https://github.com/code1239/third_hand_widget#readme",
   "devDependencies": {
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.thirdhand.clockwidget",
+    "productName": "Third Hand Clock",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "artifactName": "ThirdHandClock-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ThirdHandClock-Portable-${version}.${ext}"
+    }
   }
 }

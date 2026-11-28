@@ -1,49 +1,52 @@
 # Third Hand Clock
 
-Windows masaüstü için modern, şeffaf, her zaman üstte duran dijital saat widget'ı (Electron).
+A modern, transparent, always-on-top digital clock widget for the Windows desktop, built with Electron.
 
-- 24 saat, saniyeli gösterim (`14:05:32`)
-- Çerçevesiz ve şeffaf: masaüstünde yalnızca rakamlar görünür; fareyle üzerine gelince ince bir cam zemin belirir
-- Fareyle sürükleyip istediğin yere taşıyabilirsin, konumu hatırlanır
-- Her zaman diğer pencerelerin üstünde kalır
-- Bilgisayar açılınca otomatik başlar
-- Görev çubuğunda yer kaplamaz; sistem tepsisinde (saatin yanındaki simgeler) bir simgesi vardır
+## Features
 
-## Kurulum
+- 24-hour time with seconds (`14:05:32`)
+- Frameless and transparent: only the digits show on the desktop; a subtle glass background appears on hover
+- Drag it anywhere with the mouse; the position is remembered
+- Stays on top of other windows
+- Starts automatically when the computer boots
+- Takes no space on the taskbar; it has an icon in the system tray instead
 
-1. GitHub'da **Actions → Build Windows** sekmesinden son başarılı çalıştırmayı aç.
-2. En alttaki **ThirdHandClock-windows** paketini indir ve zip'i aç.
-3. İki seçenek var:
-   - `ThirdHandClock-Setup-x.y.z.exe` — kurulum yapar, Başlat menüsüne ekler (önerilen).
-   - `ThirdHandClock-Portable-x.y.z.exe` — kurulum gerektirmez, doğrudan çalışır.
+## Installation
 
-Uygulama imzalı olmadığı için Windows SmartScreen ilk açılışta uyarı gösterebilir:
-**Ek bilgi → Yine de çalıştır** ile devam edebilirsin.
+1. On GitHub, open **Actions → Build Windows** and select the latest successful run.
+2. Download the **ThirdHandClock-windows** artifact at the bottom and unzip it.
+3. Choose one of the two files:
+   - `ThirdHandClock-Setup-x.y.z.exe` installs the app and adds it to the Start menu (recommended).
+   - `ThirdHandClock-Portable-x.y.z.exe` runs directly without installation.
 
-Bir `v1.0.0` gibi etiket (tag) push edildiğinde aynı dosyalar GitHub Releases sayfasına da eklenir.
+Because the app is not code-signed, Windows SmartScreen may show a warning on first launch.
+Click **More info → Run anyway** to continue.
 
-## Kullanım
+When a tag such as `v1.0.0` is pushed, the same files are also attached to the GitHub Releases page.
 
-Saatin üzerine (ya da sistem tepsisindeki simgeye) **sağ tıkla**:
+## Usage
 
-| Menü | Ne yapar |
-| --- | --- |
-| Her zaman üstte | Açık/kapalı |
-| Bilgisayar açılınca başlat | Açık/kapalı (varsayılan: açık) |
-| Boyut | Küçük / Orta / Büyük |
-| Konumu sıfırla | Saati ekranın sağ üst köşesine geri alır |
-| Çıkış | Uygulamayı kapatır |
+**Right-click** the clock (or the system tray icon) to open the menu. The menu labels are in Turkish:
 
-Ayarlar `%APPDATA%\Third Hand Clock\settings.json` dosyasında tutulur.
+| Menu item | English | What it does |
+| --- | --- | --- |
+| Her zaman üstte | Always on top | On/off |
+| Bilgisayar açılınca başlat | Start at login | On/off (default: on) |
+| Boyut | Size | Small / Medium / Large |
+| Konumu sıfırla | Reset position | Moves the clock back to the top-right corner of the screen |
+| Çıkış | Quit | Closes the app |
 
-## Geliştirme
+Settings are stored in `%APPDATA%\Third Hand Clock\settings.json`.
+
+## Development
 
 ```bash
 npm install
-npm start      # uygulamayı çalıştırır
-npm test       # birim testleri
-npm run dist   # Windows .exe üretir (Windows üzerinde çalıştır)
+npm start      # run the app
+npm test       # run unit tests
+npm run dist   # build Windows .exe files (run on Windows)
 ```
 
-Simge `build/icon.svg` dosyasından üretilir (`node scripts/make-icon.js`, Playwright gerekir).
-Yazı tipi: Inter (SIL Open Font License, `src/fonts/Inter-LICENSE.txt`).
+The icon is generated from `build/icon.svg` (`node scripts/make-icon.js`, requires Playwright).
+
+Font: Inter (SIL Open Font License, see `src/fonts/Inter-LICENSE.txt`).

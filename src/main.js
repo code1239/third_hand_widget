@@ -58,7 +58,15 @@ function applyLoginItem() {
   // Only meaningful for the packaged app; in development it would register
   // the bare electron.exe.
   if (!app.isPackaged) return;
-  app.setLoginItemSettings({ openAtLogin: config.openAtLogin, path: process.execPath });
+  // Electron writes the Run registry value unquoted when no args are given.
+  // The install path contains spaces ("Third Hand Clock.exe"), and Windows
+  // cuts an unquoted value at the first space and silently fails to launch
+  // it. Passing an argument makes Electron quote the executable path.
+  app.setLoginItemSettings({
+    openAtLogin: config.openAtLogin,
+    path: process.execPath,
+    args: ['--open-at-login'],
+  });
 }
 
 function buildMenu() {

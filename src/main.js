@@ -10,6 +10,9 @@ const SIZES = {
   large: { width: 420, height: 140 },
 };
 
+// How often the window re-claims the top of the z-order (see keepOnTop).
+const TOPMOST_REFRESH_MS = 1000;
+
 let win = null;
 let tray = null;
 let config = null;
@@ -190,6 +193,16 @@ function createWindow() {
   });
 }
 
+// Windows sometimes pushes topmost windows down the z-order while keeping
+// their WS_EX_TOPMOST flag, e.g. while a fullscreen game runs on another
+// monitor; the clock then ends up behind ordinary windows such as a browser.
+// Re-applying the topmost level puts it back on top. It does not activate the
+// window, so it never steals focus.
+function keepOnTop() {
+  if (!win || win.isDestroyed() || !config.alwaysOnTop) return;
+  win.setAlwaysOnTop(true, 'screen-saver');
+}
+
 function createTray() {
   const image = nativeImage.createFromPath(iconPath()).resize({ width: 16, height: 16 });
   tray = new Tray(image);
@@ -217,6 +230,7 @@ app.whenReady().then(() => {
 
   createWindow();
   createTray();
+  setInterval(keepOnTop, TOPMOST_REFRESH_MS);
 });
 
 app.on('window-all-closed', () => app.quit());

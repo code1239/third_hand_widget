@@ -1,7 +1,7 @@
 {
   "name": "third-hand-widget",
   "productName": "Third Hand Clock",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Windows masaüstü için şeffaf, her zaman üstte duran modern dijital saat widgetı",
   "main": "src/main.js",
   "private": true,

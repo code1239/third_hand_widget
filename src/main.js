@@ -16,6 +16,9 @@ const TOPMOST_REFRESH_MS = 1000;
 let win = null;
 let tray = null;
 let config = null;
+// Set once the app is really exiting (menu "Çıkış", Windows shutdown or
+// sign-out). Until then, closing the window is refused; see createWindow.
+let quitting = false;
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -188,6 +191,21 @@ function createWindow() {
     buildMenu().popup({ window: win });
   });
 
+  // Alt+F4 (or anything else that sends the window a close request) would
+  // close the only window and so quit the whole app. The clock should only
+  // go away through the "Çıkış" menu item, so refuse those requests.
+  win.on('close', (event) => {
+    if (!quitting) event.preventDefault();
+  });
+
+  // Never hold up Windows shutdown, restart or sign-out.
+  win.on('query-session-end', () => {
+    quitting = true;
+  });
+  win.on('session-end', () => {
+    quitting = true;
+  });
+
   win.on('closed', () => {
     win = null;
   });
@@ -231,6 +249,10 @@ app.whenReady().then(() => {
   createWindow();
   createTray();
   setInterval(keepOnTop, TOPMOST_REFRESH_MS);
+});
+
+app.on('before-quit', () => {
+  quitting = true;
 });
 
 app.on('window-all-closed', () => app.quit());
